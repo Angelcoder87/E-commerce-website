@@ -166,8 +166,8 @@ function openQuickView(productId) {
     document.getElementById("quickCategory").textContent = product.category;
     document.getElementById("quickName").textContent = product.name;
     document.getElementById("quickRating").textContent = "★".repeat(product.rating);
-    document.getElementById("quickPrice").textContent = "$" + product.price;
-    document.getElementById("quickOldPrice").textContent = product.oldPrice ? "$" + product.oldPrice : "";
+    document.getElementById("quickPrice").textContent = formatPrice(product.price);
+    document.getElementById("quickOldPrice").textContent = product.oldPrice ? formatPrice(product.oldPrice) : "";
     document.getElementById("quickDescription").textContent = product.description;
     document.getElementById("quickStock").textContent = product.stock > 0
         ? product.stock + " in stock"

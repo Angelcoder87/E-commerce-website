@@ -163,7 +163,7 @@ function renderCart() {
 
         if (total) {
 
-            total.textContent = "$0.00";
+            total.textContent = formatPrice(0);
 
         }
 
@@ -183,7 +183,7 @@ function renderCart() {
 
                 <h4>${item.name}</h4>
 
-                <p>$${item.price}</p>
+                <p>${formatPrice(item.price)}</p>
 
                 <div class="quantity-controls">
 
@@ -215,7 +215,7 @@ function renderCart() {
 
         total.textContent =
 
-            "$" + getCartTotal().toFixed(2);
+            formatPrice(getCartTotal());
 
     }
 

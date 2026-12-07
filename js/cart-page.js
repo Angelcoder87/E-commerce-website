@@ -2,9 +2,9 @@
     NOVASHOP CART PAGE
 ==========================================*/
 
-const FREE_SHIPPING_THRESHOLD = 100;
+const FREE_SHIPPING_THRESHOLD = FREE_DELIVERY_FROM;
 
-const SHIPPING_FEE = 10;
+const SHIPPING_FEE = DELIVERY_FEE;
 
 let promoDiscount = 0;
 
@@ -81,7 +81,7 @@ function renderCartPage() {
 
                 <a href="product.html?id=${item.id}"><h3>${item.name}</h3></a>
 
-                <p class="cart-line-price">$${item.price.toFixed(2)}</p>
+                <p class="cart-line-price">${formatPrice(item.price)}</p>
 
             </div>
 
@@ -95,7 +95,7 @@ function renderCartPage() {
 
             </div>
 
-            <div class="cart-line-total">$${(item.price * item.quantity).toFixed(2)}</div>
+            <div class="cart-line-total">${formatPrice(item.price * item.quantity)}</div>
 
             <button class="remove-item" onclick="removeFromCart(${item.id})" aria-label="Remove">
 
@@ -121,11 +121,11 @@ function renderSummary() {
 
     const total = subtotal - discount + shipping;
 
-    document.getElementById("summarySubtotal").textContent = "$" + subtotal.toFixed(2);
+    document.getElementById("summarySubtotal").textContent = formatPrice(subtotal);
 
-    document.getElementById("summaryShipping").textContent = shipping === 0 ? "Free" : "$" + shipping.toFixed(2);
+    document.getElementById("summaryShipping").textContent = shipping === 0 ? "Free" : formatPrice(shipping);
 
-    document.getElementById("summaryTotal").textContent = "$" + total.toFixed(2);
+    document.getElementById("summaryTotal").textContent = formatPrice(total);
 
     const discountRow = document.getElementById("summaryDiscountRow");
 
@@ -133,7 +133,7 @@ function renderSummary() {
 
         discountRow.style.display = discount > 0 ? "flex" : "none";
 
-        document.getElementById("summaryDiscount").textContent = "−$" + discount.toFixed(2);
+        document.getElementById("summaryDiscount").textContent = "−" + formatPrice(discount);
 
     }
 
@@ -144,8 +144,8 @@ function renderSummary() {
         const remaining = FREE_SHIPPING_THRESHOLD - (subtotal - discount);
 
         hint.textContent = remaining > 0
-            ? "Add $" + remaining.toFixed(2) + " more for free shipping"
-            : "You've unlocked free shipping 🎉";
+            ? "Add " + formatPrice(remaining) + " more for free delivery"
+            : "You've unlocked free delivery 🎉";
 
     }
 

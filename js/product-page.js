@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    document.title = pageProduct.name + " | NovaShop";
+    document.title = pageProduct.name + " | Books & Pens";
 
     const breadcrumbName = document.getElementById("breadcrumbName");
     if (breadcrumbName) breadcrumbName.textContent = pageProduct.name;
@@ -41,10 +41,26 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("productImage").src = pageProduct.image;
     document.getElementById("productImage").alt = pageProduct.name;
     document.getElementById("productCategory").textContent = pageProduct.category;
+
+    const specs = document.getElementById("productSpecs");
+
+    if (specs) {
+
+        const bits = [];
+
+        if (pageProduct.size) bits.push(pageProduct.size);
+
+        if (pageProduct.pages) bits.push(pageProduct.pages + " pages");
+
+        if (pageProduct.category) bits.push(pageProduct.category);
+
+        specs.textContent = bits.join(" · ");
+
+    }
     document.getElementById("productName").textContent = pageProduct.name;
     document.getElementById("productRating").textContent = "★".repeat(pageProduct.rating);
-    document.getElementById("productPrice").textContent = "$" + pageProduct.price;
-    document.getElementById("productOldPrice").textContent = "$" + pageProduct.oldPrice;
+    document.getElementById("productPrice").textContent = formatPrice(pageProduct.price);
+    document.getElementById("productOldPrice").textContent = pageProduct.oldPrice ? formatPrice(pageProduct.oldPrice) : "";
 
     const discount = Math.round((1 - pageProduct.price / pageProduct.oldPrice) * 100);
     document.getElementById("productDiscount").textContent = "-" + discount + "%";
@@ -152,7 +168,7 @@ function renderRelated() {
 
                 <div class="rating">${"★".repeat(product.rating)}</div>
 
-                <p class="related-price">$${product.price}</p>
+                <p class="related-price">${formatPrice(product.price)}</p>
 
                 <button class="related-cart" data-id="${product.id}">
 

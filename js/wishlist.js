@@ -141,7 +141,7 @@ function renderWishlist() {
 
                 <h4>${item.name}</h4>
 
-                <p>$${item.price}</p>
+                <p>${formatPrice(item.price)}</p>
 
                 <div class="wishlist-actions">
 

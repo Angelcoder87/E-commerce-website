@@ -19,11 +19,28 @@ const filters = {
 
 document.addEventListener("DOMContentLoaded", initializeShop);
 
+/* Category coming from a link, e.g. shop.html?category=Stationery */
+function categoryFromURL() {
+
+    const param = new URLSearchParams(location.search).get("category");
+
+    if (!param) return null;
+
+    const alias = {
+        "Stationery": ["Pens & Pencils", "Erasers & Rulers", "Geometry Sets"]
+    };
+
+    return alias[param] || [param];
+
+}
+
 function initializeShop() {
 
     if (typeof products === "undefined") return;
 
     buildCategoryFilters();
+
+    applyCategoryFromURL();
 
     setupFilterEvents();
 
@@ -40,6 +57,28 @@ function initializeShop() {
 /*==========================================
     CATEGORY FILTERS (built from products)
 ==========================================*/
+
+function applyCategoryFromURL() {
+
+    const targets = categoryFromURL();
+
+    if (!targets) return;
+
+    targets.forEach(category => {
+
+        const box = document.querySelector('#categoryFilters input[value="' + category + '"]');
+
+        if (box) {
+
+            box.checked = true;
+
+            filters.categories.add(category);
+
+        }
+
+    });
+
+}
 
 function buildCategoryFilters() {
 
@@ -98,7 +137,7 @@ function setupFilterEvents() {
 
         filters.maxPrice = Number(priceRange.value);
 
-        if (priceValue) priceValue.textContent = "$" + priceRange.value;
+        if (priceValue) priceValue.textContent = formatPrice(priceRange.value);
 
         currentPage = 1;
 
@@ -302,8 +341,8 @@ function renderShop() {
 
                 <div class="shop-price">
 
-                    <span class="current">$${product.price}</span>
-                    <span class="old">$${product.oldPrice}</span>
+                    <span class="current">${formatPrice(product.price)}</span>
+                    <span class="old">${product.oldPrice ? formatPrice(product.oldPrice) : ""}</span>
 
                 </div>
 
@@ -424,7 +463,7 @@ function renderActiveFilters() {
 
     if (filters.maxPrice < 1000) {
 
-        chips.push({ label: "Under $" + filters.maxPrice, clear: () => { filters.maxPrice = 1000; } });
+        chips.push({ label: "Under " + formatPrice(filters.maxPrice), clear: () => { filters.maxPrice = 1000; } });
 
     }
 
@@ -482,7 +521,7 @@ function syncFilterInputs() {
 
     if (priceRange) priceRange.value = filters.maxPrice;
 
-    if (priceValue) priceValue.textContent = "$" + filters.maxPrice;
+    if (priceValue) priceValue.textContent = formatPrice(filters.maxPrice);
 
     document.querySelectorAll('input[name="rating"]').forEach(radio => {
 

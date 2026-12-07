@@ -368,7 +368,7 @@ function renderSearchResults(items) {
 
                 <div class="rating">${"★".repeat(product.rating || 5)}</div>
 
-                <div class="search-price">$${product.price}</div>
+                <div class="search-price">${formatPrice(product.price)}</div>
 
             </div>
 
@@ -568,7 +568,7 @@ function setupNewsletter() {
 
         if (typeof showToast === "function") {
 
-            showToast("Subscribed — welcome to NovaShop!", "success");
+            showToast("Subscribed — welcome to Books & Pens!", "success");
 
         }
 

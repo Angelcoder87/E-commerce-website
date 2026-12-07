@@ -2,9 +2,9 @@
     NOVASHOP CHECKOUT PAGE
 ==========================================*/
 
-const FREE_SHIPPING_THRESHOLD = 100;
+const FREE_SHIPPING_THRESHOLD = FREE_DELIVERY_FROM;
 
-const SHIPPING_FEE = 10;
+const SHIPPING_FEE = DELIVERY_FEE;
 
 document.addEventListener("DOMContentLoaded", () => {
 
@@ -17,8 +17,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     renderOrderSummary();
-
-    setupCardFormatting();
 
     setupPaymentToggle();
 
@@ -49,7 +47,7 @@ function renderOrderSummary() {
 
             </div>
 
-            <strong>$${(item.price * item.quantity).toFixed(2)}</strong>
+            <strong>${formatPrice(item.price * item.quantity)}</strong>
 
         </div>
 
@@ -59,51 +57,12 @@ function renderOrderSummary() {
 
     const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE;
 
-    document.getElementById("checkoutSubtotal").textContent = "$" + subtotal.toFixed(2);
-    document.getElementById("checkoutShipping").textContent = shipping === 0 ? "Free" : "$" + shipping.toFixed(2);
-    document.getElementById("checkoutTotal").textContent = "$" + (subtotal + shipping).toFixed(2);
+    document.getElementById("checkoutSubtotal").textContent = formatPrice(subtotal);
+    document.getElementById("checkoutShipping").textContent = shipping === 0 ? "Free" : formatPrice(shipping);
+    document.getElementById("checkoutTotal").textContent = formatPrice(subtotal + shipping);
 
 }
 
-/*==========================================
-    CARD INPUT FORMATTING
-==========================================*/
-
-function setupCardFormatting() {
-
-    const cardNumber = document.getElementById("cardNumber");
-    const cardExpiry = document.getElementById("cardExpiry");
-    const cardCvv = document.getElementById("cardCvv");
-
-    cardNumber?.addEventListener("input", () => {
-
-        let digits = cardNumber.value.replace(/\D/g, "").slice(0, 16);
-
-        cardNumber.value = digits.replace(/(\d{4})(?=\d)/g, "$1 ");
-
-    });
-
-    cardExpiry?.addEventListener("input", () => {
-
-        let digits = cardExpiry.value.replace(/\D/g, "").slice(0, 4);
-
-        if (digits.length >= 3) {
-
-            digits = digits.slice(0, 2) + "/" + digits.slice(2);
-
-        }
-
-        cardExpiry.value = digits;
-
-    });
-
-    cardCvv?.addEventListener("input", () => {
-
-        cardCvv.value = cardCvv.value.replace(/\D/g, "").slice(0, 4);
-
-    });
-
-}
 
 /*==========================================
     PAYMENT METHOD TOGGLE
@@ -115,11 +74,11 @@ function setupPaymentToggle() {
 
         radio.addEventListener("change", () => {
 
-            const cardFields = document.getElementById("cardFields");
+            const mpesaFields = document.getElementById("mpesaFields");
 
-            if (!cardFields) return;
+            if (!mpesaFields) return;
 
-            cardFields.style.display = radio.value === "card" && radio.checked ? "block" : "none";
+            mpesaFields.style.display = radio.value === "mpesa" && radio.checked ? "block" : "none";
 
         });
 
@@ -154,23 +113,10 @@ function setupPlaceOrder() {
 
         if (name.value.trim().length < 2) { markError(name, "Please enter your full name"); valid = false; }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { markError(email, "Enter a valid email address"); valid = false; }
-        if (!/^[0-9+\s()-]{7,}$/.test(phone.value.trim())) { markError(phone, "Enter a valid phone number"); valid = false; }
+        if (!/^(?:\+?254|0)(7|1)\d{8}$/.test(phone.value.replace(/[\s-]/g, ""))) { markError(phone, "Enter a valid Kenyan number, e.g. 0712 345 678"); valid = false; }
         if (address.value.trim().length < 5) { markError(address, "Enter your delivery address"); valid = false; }
         if (city.value.trim().length < 2) { markError(city, "Enter your city"); valid = false; }
 
-        if (payment === "card") {
-
-            const cardNumber = document.getElementById("cardNumber");
-            const cardExpiry = document.getElementById("cardExpiry");
-            const cardCvv = document.getElementById("cardCvv");
-
-            const digits = cardNumber.value.replace(/\s/g, "");
-
-            if (!luhnCheck(digits)) { markError(cardNumber, "Enter a valid 16-digit card number"); valid = false; }
-            if (!expiryValid(cardExpiry.value)) { markError(cardExpiry, "Enter a valid future expiry date (MM/YY)"); valid = false; }
-            if (!/^\d{3,4}$/.test(cardCvv.value)) { markError(cardCvv, "Enter a valid CVV"); valid = false; }
-
-        }
 
         if (!valid) {
 
@@ -208,52 +154,7 @@ function clearErrors() {
 
 }
 
-function luhnCheck(number) {
 
-    if (!/^\d{16}$/.test(number)) return false;
-
-    let sum = 0;
-
-    let double = false;
-
-    for (let i = number.length - 1; i >= 0; i--) {
-
-        let digit = Number(number[i]);
-
-        if (double) {
-
-            digit *= 2;
-
-            if (digit > 9) digit -= 9;
-
-        }
-
-        sum += digit;
-
-        double = !double;
-
-    }
-
-    return sum % 10 === 0;
-
-}
-
-function expiryValid(value) {
-
-    const match = value.match(/^(\d{2})\/(\d{2})$/);
-
-    if (!match) return false;
-
-    const month = Number(match[1]);
-    const year = 2000 + Number(match[2]);
-
-    if (month < 1 || month > 12) return false;
-
-    const now = new Date();
-
-    return year > now.getFullYear() || (year === now.getFullYear() && month >= now.getMonth() + 1);
-
-}
 
 function completeOrder(name, email) {
 
@@ -279,7 +180,7 @@ function completeOrder(name, email) {
     document.getElementById("orderEmail").textContent = email;
     document.getElementById("orderName").textContent = name;
     document.getElementById("orderItemsCount").textContent = itemCount + (itemCount === 1 ? " item" : " items");
-    document.getElementById("orderPaid").textContent = "$" + (subtotal + shipping).toFixed(2);
+    document.getElementById("orderPaid").textContent = formatPrice(subtotal + shipping);
 
     window.scrollTo({ top: 0, behavior: "smooth" });
 

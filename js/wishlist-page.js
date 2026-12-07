@@ -47,7 +47,7 @@ function renderWishlistPage() {
 
                 <div class="rating">${"★".repeat(item.rating)}</div>
 
-                <p class="wishlist-price">$${item.price}</p>
+                <p class="wishlist-price">${formatPrice(item.price)}</p>
 
                 <div class="wishlist-card-actions">
 

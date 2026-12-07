@@ -10,7 +10,9 @@ function renderProducts(){
 
     grid.innerHTML = "";
 
-    products.forEach(product=>{
+    const limit = Number(grid.dataset.limit || products.length);
+
+    products.slice(0, limit).forEach(product=>{
 
         grid.innerHTML += `
 
@@ -44,6 +46,8 @@ function renderProducts(){
 
                 </h3>
 
+                <p class="product-desc">${product.description}</p>
+
                 <div class="rating">
 
                     ${"★".repeat(product.rating)}
@@ -52,7 +56,7 @@ function renderProducts(){
 
                 <p class="price">
 
-                    $${product.price}
+                    ${formatPrice(product.price)}
 
                 </p>
 
@@ -89,3 +93,5 @@ function renderProducts(){
     });
 
 }
+/* Render the featured grid once the page is ready */
+document.addEventListener("DOMContentLoaded", renderProducts);
