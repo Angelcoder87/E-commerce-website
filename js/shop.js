@@ -1,102 +1,280 @@
 /*==========================================
-    NOVASHOP SHOP
+    NOVASHOP SHOP PAGE
 ==========================================*/
-
-let filteredProducts = [...products];
 
 let currentPage = 1;
 
-const productsPerPage = 8;
+let perPage = 8;
 
-/*==========================================
-    INITIALIZE
-==========================================*/
+let sortMode = "default";
 
-document.addEventListener("DOMContentLoaded", () => {
+const filters = {
 
-    initializeShop();
+    categories: new Set(),
+    maxPrice: 1000,
+    minRating: 0,
+    query: ""
 
-});
+};
 
-function initializeShop(){
+document.addEventListener("DOMContentLoaded", initializeShop);
 
-    renderProducts();
+function initializeShop() {
 
-    setupSearch();
+    if (typeof products === "undefined") return;
+
+    buildCategoryFilters();
+
+    setupFilterEvents();
 
     setupSorting();
 
-    setupCategoryFilters();
+    setupShopSearch();
+
+    setupLoadMore();
+
+    renderShop();
 
 }
 
 /*==========================================
-    RENDER PRODUCTS
+    CATEGORY FILTERS (built from products)
 ==========================================*/
 
-function renderProducts(){
+function buildCategoryFilters() {
+
+    const container = document.getElementById("categoryFilters");
+
+    if (!container) return;
+
+    const categories = [...new Set(products.map(p => p.category))].sort();
+
+    container.innerHTML = categories.map(category => `
+
+        <label>
+
+            <input type="checkbox" value="${category}">
+
+            ${category}
+
+        </label>
+
+    `).join("");
+
+}
+
+/*==========================================
+    FILTER EVENTS
+==========================================*/
+
+function setupFilterEvents() {
+
+    document.querySelectorAll("#categoryFilters input").forEach(checkbox => {
+
+        checkbox.addEventListener("change", () => {
+
+            if (checkbox.checked) {
+
+                filters.categories.add(checkbox.value);
+
+            } else {
+
+                filters.categories.delete(checkbox.value);
+
+            }
+
+            currentPage = 1;
+
+            renderShop();
+
+        });
+
+    });
+
+    const priceRange = document.getElementById("priceRange");
+    const priceValue = document.getElementById("priceValue");
+
+    priceRange?.addEventListener("input", () => {
+
+        filters.maxPrice = Number(priceRange.value);
+
+        if (priceValue) priceValue.textContent = "$" + priceRange.value;
+
+        currentPage = 1;
+
+        renderShop();
+
+    });
+
+    document.querySelectorAll('input[name="rating"]').forEach(radio => {
+
+        radio.addEventListener("change", () => {
+
+            filters.minRating = Number(radio.value);
+
+            currentPage = 1;
+
+            renderShop();
+
+        });
+
+    });
+
+}
+
+/*==========================================
+    SORTING
+==========================================*/
+
+function setupSorting() {
+
+    document.getElementById("sortProducts")?.addEventListener("change", (e) => {
+
+        sortMode = e.target.value;
+
+        currentPage = 1;
+
+        renderShop();
+
+    });
+
+}
+
+/*==========================================
+    SEARCH
+==========================================*/
+
+function setupShopSearch() {
+
+    document.getElementById("shopSearch")?.addEventListener("input", (e) => {
+
+        filters.query = e.target.value.trim().toLowerCase();
+
+        currentPage = 1;
+
+        renderShop();
+
+    });
+
+}
+
+/*==========================================
+    LOAD MORE
+==========================================*/
+
+function setupLoadMore() {
+
+    document.querySelector(".load-more button")?.addEventListener("click", () => {
+
+        perPage += 4;
+
+        renderShop();
+
+    });
+
+}
+
+/*==========================================
+    APPLY FILTERS + SORT
+==========================================*/
+
+function getFilteredProducts() {
+
+    let list = products.filter(product => {
+
+        if (filters.categories.size && !filters.categories.has(product.category)) return false;
+
+        if (product.price > filters.maxPrice) return false;
+
+        if (filters.minRating && product.rating < filters.minRating) return false;
+
+        if (filters.query) {
+
+            const haystack = (product.name + " " + product.category).toLowerCase();
+
+            if (!haystack.includes(filters.query)) return false;
+
+        }
+
+        return true;
+
+    });
+
+    switch (sortMode) {
+
+        case "low":
+            list = [...list].sort((a, b) => a.price - b.price);
+            break;
+
+        case "high":
+            list = [...list].sort((a, b) => b.price - a.price);
+            break;
+
+        case "name":
+            list = [...list].sort((a, b) => a.name.localeCompare(b.name));
+            break;
+
+    }
+
+    return list;
+
+}
+
+/*==========================================
+    RENDER
+==========================================*/
+
+function renderShop() {
 
     const grid = document.querySelector(".shop-grid");
 
-    if(!grid) return;
+    if (!grid) return;
 
-    const start = (currentPage - 1) * productsPerPage;
+    const list = getFilteredProducts();
 
-    const end = start + productsPerPage;
+    const totalPages = Math.max(1, Math.ceil(list.length / perPage));
 
-    const pageProducts = filteredProducts.slice(start, end);
+    if (currentPage > totalPages) currentPage = totalPages;
 
-    if(pageProducts.length === 0){
+    const start = (currentPage - 1) * perPage;
+
+    const pageProducts = list.slice(start, start + perPage);
+
+    if (pageProducts.length === 0) {
 
         grid.innerHTML = `
 
         <div class="empty-products">
 
             <i class="ri-shopping-bag-line"></i>
-
             <h2>No Products Found</h2>
-
             <p>Try changing your search or filters.</p>
 
         </div>
 
         `;
 
-        return;
+    } else {
 
-    }
+        grid.innerHTML = pageProducts.map(product => `
 
-    const html = pageProducts.map(product => `
-
-        <article
-            class="shop-product"
-            data-id="${product.id}">
+        <article class="shop-product" data-id="${product.id}">
 
             <div class="shop-product-image">
 
-                <span class="shop-badge">
+                <span class="shop-badge">${product.badge}</span>
 
-                    ${product.badge}
-
-                </span>
-
-                <img
-                    src="${product.image}"
-                    alt="${product.name}">
+                <img src="${product.image}" alt="${product.name}">
 
                 <div class="shop-actions">
 
-                    <button
-                        class="wishlist-btn"
-                        data-id="${product.id}">
+                    <button class="wishlist-btn" data-id="${product.id}">
 
                         <i class="ri-heart-3-line"></i>
 
                     </button>
 
-                    <button
-                        class="quick-btn"
-                        data-id="${product.id}">
+                    <button class="quick-btn" data-id="${product.id}">
 
                         <i class="ri-eye-line"></i>
 
@@ -108,46 +286,22 @@ function renderProducts(){
 
             <div class="shop-info">
 
-                <span class="shop-category">
+                <span class="shop-category">${product.category}</span>
 
-                    ${product.category}
+                <h3>${product.name}</h3>
 
-                </span>
-
-                <h3>
-
-                    ${product.name}
-
-                </h3>
-
-                <div class="shop-rating">
-
-                    ${"★".repeat(product.rating)}
-
-                </div>
+                <div class="shop-rating">${"★".repeat(product.rating)}</div>
 
                 <div class="shop-price">
 
-                    <span class="current">
-
-                        $${product.price}
-
-                    </span>
-
-                    <span class="old">
-
-                        $${product.oldPrice}
-
-                    </span>
+                    <span class="current">$${product.price}</span>
+                    <span class="old">$${product.oldPrice}</span>
 
                 </div>
 
-                <button
-                    class="shop-cart"
-                    data-id="${product.id}">
+                <button class="shop-cart" data-id="${product.id}">
 
                     <i class="ri-shopping-cart-line"></i>
-
                     Add To Cart
 
                 </button>
@@ -156,48 +310,180 @@ function renderProducts(){
 
         </article>
 
-    `).join("");
+        `).join("");
 
-    grid.innerHTML = html;
+    }
 
-    attachProductEvents();
+    renderPagination(totalPages);
+
+    renderActiveFilters();
+
+    const loadMore = document.querySelector(".load-more");
+
+    if (loadMore) {
+
+        loadMore.style.display = perPage >= list.length ? "none" : "block";
+
+    }
 
 }
 
 /*==========================================
-    ATTACH EVENTS
+    PAGINATION
 ==========================================*/
 
-function attachProductEvents(){
+function renderPagination(totalPages) {
 
-    document.querySelectorAll(".shop-cart").forEach(button=>{
+    const pagination = document.querySelector(".pagination");
 
-        button.addEventListener("click",()=>{
+    if (!pagination) return;
 
-            addToCart(Number(button.dataset.id));
+    if (totalPages <= 1) {
+
+        pagination.innerHTML = "";
+        pagination.style.display = "none";
+        return;
+
+    }
+
+    pagination.style.display = "flex";
+
+    let html = `
+
+        <button data-page="${currentPage - 1}" ${currentPage === 1 ? "disabled" : ""}>
+
+            <i class="ri-arrow-left-s-line"></i>
+
+        </button>
+
+    `;
+
+    for (let page = 1; page <= totalPages; page++) {
+
+        html += `<button data-page="${page}" class="${page === currentPage ? "active" : ""}">${page}</button>`;
+
+    }
+
+    html += `
+
+        <button data-page="${currentPage + 1}" ${currentPage === totalPages ? "disabled" : ""}>
+
+            <i class="ri-arrow-right-s-line"></i>
+
+        </button>
+
+    `;
+
+    pagination.innerHTML = html;
+
+    pagination.querySelectorAll("button[data-page]").forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const page = Number(button.dataset.page);
+
+            if (page < 1 || page > totalPages) return;
+
+            currentPage = page;
+
+            renderShop();
+
+            document.querySelector(".shop-grid")?.scrollIntoView({ behavior: "smooth", block: "start" });
 
         });
 
     });
 
-    document.querySelectorAll(".wishlist-btn").forEach(button=>{
+}
 
-        button.addEventListener("click",()=>{
+/*==========================================
+    ACTIVE FILTER CHIPS
+==========================================*/
 
-            addToWishlist(Number(button.dataset.id));
+function renderActiveFilters() {
+
+    const container = document.querySelector(".active-filters");
+
+    if (!container) return;
+
+    const chips = [];
+
+    filters.categories.forEach(category => {
+
+        chips.push({ label: category, clear: () => { filters.categories.delete(category); } });
+
+    });
+
+    if (filters.maxPrice < 1000) {
+
+        chips.push({ label: "Under $" + filters.maxPrice, clear: () => { filters.maxPrice = 1000; } });
+
+    }
+
+    if (filters.minRating) {
+
+        chips.push({ label: filters.minRating + "★ & up", clear: () => { filters.minRating = 0; } });
+
+    }
+
+    if (filters.query) {
+
+        chips.push({ label: "\u201C" + filters.query + "\u201D", clear: () => { filters.query = ""; } });
+
+    }
+
+    container.innerHTML = chips.map((chip, index) => `
+
+        <button class="filter-chip" data-index="${index}">
+
+            ${chip.label}
+            <i class="ri-close-line"></i>
+
+        </button>
+
+    `).join("");
+
+    container.querySelectorAll(".filter-chip").forEach((button, index) => {
+
+        button.addEventListener("click", () => {
+
+            chips[index].clear();
+
+            syncFilterInputs();
+
+            currentPage = 1;
+
+            renderShop();
 
         });
 
     });
 
-    document.querySelectorAll(".quick-btn").forEach(button=>{
+}
 
-        button.addEventListener("click",()=>{
+function syncFilterInputs() {
 
-            openQuickView(Number(button.dataset.id));
+    document.querySelectorAll("#categoryFilters input").forEach(checkbox => {
 
-        });
+        checkbox.checked = filters.categories.has(checkbox.value);
 
     });
+
+    const priceRange = document.getElementById("priceRange");
+    const priceValue = document.getElementById("priceValue");
+
+    if (priceRange) priceRange.value = filters.maxPrice;
+
+    if (priceValue) priceValue.textContent = "$" + filters.maxPrice;
+
+    document.querySelectorAll('input[name="rating"]').forEach(radio => {
+
+        radio.checked = Number(radio.value) === filters.minRating;
+
+    });
+
+    const search = document.getElementById("shopSearch");
+
+    if (search) search.value = filters.query;
 
 }

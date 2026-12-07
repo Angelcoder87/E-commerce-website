@@ -170,6 +170,12 @@ function renderWishlist() {
 
     });
 
+    if (typeof renderWishlistPage === "function") {
+
+        renderWishlistPage();
+
+    }
+
 }
 
 /*==========================================

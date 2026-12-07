@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wishlist | NovaShop</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="css/style-extension.css">
+
+    <link rel="stylesheet" href="css/pages.css">
+
+</head>
+
+<body>
+
+    <div class="announcement-bar">
+
+        🚚 Free Shipping on Orders Over $100 • 30-Day Returns • Secure Payments
+
+    </div>
+
+    <header>
+
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">NovaShop</a>
+
+            <ul class="nav-links">
+
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="cart.html">Cart</a></li>
+                <li><a href="wishlist.html" class="active">Wishlist</a></li>
+
+            </ul>
+
+            <div class="nav-icons">
+
+                <button id="searchBtn"><i class="ri-search-line"></i></button>
+
+                <button id="themeToggle"><i class="ri-moon-line"></i></button>
+
+                <button id="wishlistBtn" class="icon-badge">
+
+                    <i class="ri-heart-3-line"></i>
+                    <span id="wishlistCount">0</span>
+
+                </button>
+
+                <button id="cartBtn" class="icon-badge">
+
+                    <i class="ri-shopping-cart-2-line"></i>
+                    <span id="cartCount">0</span>
+
+                </button>
+
+            </div>
+
+            <div class="menu-btn">
+
+                <i class="ri-menu-line"></i>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <button id="backToTop"><i class="ri-arrow-up-line"></i></button>
+
+    <div id="toastContainer"></div>
+
+    <main>
+
+    <section class="page-hero">
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+
+            <a href="index.html">Home</a>
+            <i class="ri-arrow-right-s-line"></i>
+            <span>Wishlist</span>
+
+        </nav>
+
+        <h1>My Wishlist</h1>
+
+        <p>Products you've saved for later.</p>
+
+    </section>
+
+    <section class="wishlist-section">
+
+        <div class="wishlist-grid" id="wishlistGrid"></div>
+
+    </section>
+    </main>
+
+    <footer>
+
+        <div class="footer-grid">
+
+            <div>
+
+                <h3 class="footer-logo">NovaShop</h3>
+
+                <p>Premium products, carefully selected for quality, performance and modern living.</p>
+
+            </div>
+
+            <div>
+
+                <h4>Shop</h4>
+
+                <a href="index.html">Home</a>
+                <a href="shop.html">All Products</a>
+                <a href="wishlist.html">Wishlist</a>
+                <a href="cart.html">Cart</a>
+
+            </div>
+
+            <div>
+
+                <h4>Support</h4>
+
+                <a href="cart.html">Track Order</a>
+                <a href="shop.html">Shipping &amp; Returns</a>
+                <a href="index.html#newsletter">Newsletter</a>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+
+            © 2026 NovaShop. All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+    <div id="overlay" class="overlay"></div>
+
+    <div id="searchModal" class="search-modal">
+
+        <div class="search-box">
+
+            <div class="search-header">
+
+                <i class="ri-search-line"></i>
+
+                <input id="searchInput" type="text" placeholder="Search products...">
+
+                <button class="search-close" id="closeSearch"><i class="ri-close-line"></i></button>
+
+            </div>
+
+            <div class="search-results" id="searchResults"></div>
+
+        </div>
+
+    </div>
+
+    <aside id="cartDrawer" class="cart-drawer">
+
+        <div class="cart-header">
+
+            <h2>Shopping Cart</h2>
+
+            <button class="close-cart" id="closeCart"><i class="ri-close-line"></i></button>
+
+        </div>
+
+        <div class="cart-items" id="cartItems">
+
+            <p>Your cart is empty.</p>
+
+        </div>
+
+        <div class="cart-footer">
+
+            <div class="cart-summary">
+
+                <span>Total</span>
+                <span class="cart-total" id="cartTotal">$0.00</span>
+
+            </div>
+
+            <button class="checkout-btn">Checkout</button>
+
+            <button class="continue-shopping">Continue Shopping</button>
+
+        </div>
+
+    </aside>
+
+    <aside id="wishlistDrawer" class="cart-drawer">
+
+        <div class="cart-header">
+
+            <h2>Wishlist</h2>
+
+            <button id="closeWishlist" class="close-cart"><i class="ri-close-line"></i></button>
+
+        </div>
+
+        <div id="wishlistItems" class="cart-items">
+
+            <p>Your wishlist is empty.</p>
+
+        </div>
+
+    </aside>
+
+    <script src="js/products.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/wishlist-page.js"></script>
+
+</body>
+
+</html>

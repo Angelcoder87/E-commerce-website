@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout | NovaShop</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <link rel="stylesheet" href="css/style-extension.css">
+
+    <link rel="stylesheet" href="css/pages.css">
+
+</head>
+
+<body>
+
+    <div class="announcement-bar">
+
+        🚚 Free Shipping on Orders Over $100 • 30-Day Returns • Secure Payments
+
+    </div>
+
+    <header>
+
+        <nav class="navbar">
+
+            <a href="index.html" class="logo">NovaShop</a>
+
+            <ul class="nav-links">
+
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="cart.html" class="active">Cart</a></li>
+                <li><a href="wishlist.html">Wishlist</a></li>
+
+            </ul>
+
+            <div class="nav-icons">
+
+                <button id="searchBtn"><i class="ri-search-line"></i></button>
+
+                <button id="themeToggle"><i class="ri-moon-line"></i></button>
+
+                <button id="wishlistBtn" class="icon-badge">
+
+                    <i class="ri-heart-3-line"></i>
+                    <span id="wishlistCount">0</span>
+
+                </button>
+
+                <button id="cartBtn" class="icon-badge">
+
+                    <i class="ri-shopping-cart-2-line"></i>
+                    <span id="cartCount">0</span>
+
+                </button>
+
+            </div>
+
+            <div class="menu-btn">
+
+                <i class="ri-menu-line"></i>
+
+            </div>
+
+        </nav>
+
+    </header>
+
+    <button id="backToTop"><i class="ri-arrow-up-line"></i></button>
+
+    <div id="toastContainer"></div>
+
+    <main>
+
+    <section class="page-hero">
+
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+
+            <a href="index.html">Home</a>
+            <i class="ri-arrow-right-s-line"></i>
+            <a href="cart.html">Cart</a>
+            <i class="ri-arrow-right-s-line"></i>
+            <span>Checkout</span>
+
+        </nav>
+
+        <h1>Checkout</h1>
+
+        <p>Almost there — add your details and place your order.</p>
+
+    </section>
+
+    <section class="checkout-section">
+
+        <div class="empty-state checkout-empty" id="checkoutEmpty">
+
+            <i class="ri-shopping-bag-3-line"></i>
+            <h2>Your cart is empty</h2>
+            <p>Add some products before checking out.</p>
+            <a class="btn primary" href="shop.html">Browse Products</a>
+
+        </div>
+
+        <div class="checkout-layout" id="checkoutLayout">
+
+            <form class="checkout-form" id="checkoutForm" novalidate>
+
+                <div class="form-section">
+
+                    <h2><span>1</span> Contact Information</h2>
+
+                    <div class="form-grid">
+
+                        <div class="form-field">
+
+                            <label for="fullName">Full name</label>
+                            <input type="text" id="fullName" placeholder="Angela Odhiambo" autocomplete="name">
+
+                        </div>
+
+                        <div class="form-field">
+
+                            <label for="email">Email address</label>
+                            <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+
+                        </div>
+
+                        <div class="form-field full">
+
+                            <label for="phone">Phone number</label>
+                            <input type="tel" id="phone" placeholder="+254 700 000 000" autocomplete="tel">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="form-section">
+
+                    <h2><span>2</span> Delivery Address</h2>
+
+                    <div class="form-grid">
+
+                        <div class="form-field full">
+
+                            <label for="address">Street address</label>
+                            <input type="text" id="address" placeholder="Building, street, apartment" autocomplete="street-address">
+
+                        </div>
+
+                        <div class="form-field">
+
+                            <label for="city">City</label>
+                            <input type="text" id="city" placeholder="Nairobi" autocomplete="address-level2">
+
+                        </div>
+
+                        <div class="form-field">
+
+                            <label for="postal">Postal code (optional)</label>
+                            <input type="text" id="postal" placeholder="00100" autocomplete="postal-code">
+
+                        </div>
+
+                        <div class="form-field full">
+
+                            <label for="country">Country</label>
+                            <select id="country" autocomplete="country-name">
+
+                                <option>Kenya</option>
+                                <option>Uganda</option>
+                                <option>Tanzania</option>
+                                <option>Rwanda</option>
+                                <option>Nigeria</option>
+                                <option>Other</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="form-section">
+
+                    <h2><span>3</span> Payment</h2>
+
+                    <div class="payment-options">
+
+                        <label class="payment-option">
+
+                            <input type="radio" name="payment" value="card" checked>
+
+                            <span><i class="ri-bank-card-line"></i> Card</span>
+
+                        </label>
+
+                        <label class="payment-option">
+
+                            <input type="radio" name="payment" value="cod">
+
+                            <span><i class="ri-truck-line"></i> Cash on Delivery</span>
+
+                        </label>
+
+                    </div>
+
+                    <div id="cardFields">
+
+                        <div class="form-grid">
+
+                            <div class="form-field full">
+
+                                <label for="cardNumber">Card number</label>
+                                <input type="text" id="cardNumber" placeholder="4242 4242 4242 4242" inputmode="numeric">
+
+                            </div>
+
+                            <div class="form-field">
+
+                                <label for="cardExpiry">Expiry</label>
+                                <input type="text" id="cardExpiry" placeholder="MM/YY" inputmode="numeric">
+
+                            </div>
+
+                            <div class="form-field">
+
+                                <label for="cardCvv">CVV</label>
+                                <input type="text" id="cardCvv" placeholder="123" inputmode="numeric">
+
+                            </div>
+
+                        </div>
+
+                        <p class="demo-notice">
+
+                            <i class="ri-information-line"></i>
+                            Demo store — no real payment is processed and no card details are stored.
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <button type="submit" class="btn primary place-order">
+
+                    <i class="ri-lock-line"></i>
+                    Place Order
+
+                </button>
+
+            </form>
+
+            <aside class="checkout-summary">
+
+                <h3>Your Order</h3>
+
+                <div class="order-items" id="orderItems"></div>
+
+                <div class="summary-row">
+
+                    <span>Subtotal</span>
+                    <span id="checkoutSubtotal">$0.00</span>
+
+                </div>
+
+                <div class="summary-row">
+
+                    <span>Shipping</span>
+                    <span id="checkoutShipping">$0.00</span>
+
+                </div>
+
+                <div class="summary-total">
+
+                    <span>Total</span>
+                    <span id="checkoutTotal">$0.00</span>
+
+                </div>
+
+                <p class="secure-note"><i class="ri-shield-check-line"></i> Secure checkout · 30-day returns</p>
+
+            </aside>
+
+        </div>
+
+        <div class="order-success" id="orderSuccess">
+
+            <div class="success-icon"><i class="ri-checkbox-circle-fill"></i></div>
+
+            <h2>Order placed!</h2>
+
+            <p>Thank you, <strong id="orderName"></strong>. A confirmation has been prepared for <strong id="orderEmail"></strong>.</p>
+
+            <div class="success-details">
+
+                <div><span>Order number</span><strong id="orderNumber"></strong></div>
+                <div><span>Items</span><strong id="orderItemsCount"></strong></div>
+                <div><span>Total paid</span><strong id="orderPaid"></strong></div>
+
+            </div>
+
+            <p class="demo-notice"><i class="ri-information-line"></i> Demo checkout — no payment was taken and nothing will ship.</p>
+
+            <a class="btn primary" href="shop.html">Continue Shopping</a>
+
+        </div>
+
+    </section>
+    </main>
+
+    <footer>
+
+        <div class="footer-grid">
+
+            <div>
+
+                <h3 class="footer-logo">NovaShop</h3>
+
+                <p>Premium products, carefully selected for quality, performance and modern living.</p>
+
+            </div>
+
+            <div>
+
+                <h4>Shop</h4>
+
+                <a href="index.html">Home</a>
+                <a href="shop.html">All Products</a>
+                <a href="wishlist.html">Wishlist</a>
+                <a href="cart.html">Cart</a>
+
+            </div>
+
+            <div>
+
+                <h4>Support</h4>
+
+                <a href="cart.html">Track Order</a>
+                <a href="shop.html">Shipping &amp; Returns</a>
+                <a href="index.html#newsletter">Newsletter</a>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+
+            © 2026 NovaShop. All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+    <div id="overlay" class="overlay"></div>
+
+    <div id="searchModal" class="search-modal">
+
+        <div class="search-box">
+
+            <div class="search-header">
+
+                <i class="ri-search-line"></i>
+
+                <input id="searchInput" type="text" placeholder="Search products...">
+
+                <button class="search-close" id="closeSearch"><i class="ri-close-line"></i></button>
+
+            </div>
+
+            <div class="search-results" id="searchResults"></div>
+
+        </div>
+
+    </div>
+
+    <aside id="cartDrawer" class="cart-drawer">
+
+        <div class="cart-header">
+
+            <h2>Shopping Cart</h2>
+
+            <button class="close-cart" id="closeCart"><i class="ri-close-line"></i></button>
+
+        </div>
+
+        <div class="cart-items" id="cartItems">
+
+            <p>Your cart is empty.</p>
+
+        </div>
+
+        <div class="cart-footer">
+
+            <div class="cart-summary">
+
+                <span>Total</span>
+                <span class="cart-total" id="cartTotal">$0.00</span>
+
+            </div>
+
+            <button class="checkout-btn">Checkout</button>
+
+            <button class="continue-shopping">Continue Shopping</button>
+
+        </div>
+
+    </aside>
+
+    <aside id="wishlistDrawer" class="cart-drawer">
+
+        <div class="cart-header">
+
+            <h2>Wishlist</h2>
+
+            <button id="closeWishlist" class="close-cart"><i class="ri-close-line"></i></button>
+
+        </div>
+
+        <div id="wishlistItems" class="cart-items">
+
+            <p>Your wishlist is empty.</p>
+
+        </div>
+
+    </aside>
+
+    <script src="js/products.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/wishlist.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/checkout.js"></script>
+
+</body>
+
+</html>

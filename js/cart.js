@@ -219,6 +219,12 @@ function renderCart() {
 
     }
 
+    if (typeof renderCartPage === "function") {
+
+        renderCartPage();
+
+    }
+
 }
 /*==========================================
     CART DRAWER
