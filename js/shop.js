@@ -268,7 +268,13 @@ function renderShop() {
 
                 <div class="shop-actions">
 
-                    <button class="wishlist-btn" data-id="${product.id}">
+                    <button class="shop-cart" data-id="${product.id}" aria-label="Add ${product.name} to cart">
+
+                        <i class="ri-shopping-cart-line"></i>
+
+                    </button>
+
+                    <button class="wishlist-btn" data-id="${product.id}" aria-label="Save ${product.name} to wishlist">
 
                         <i class="ri-heart-3-line"></i>
 
@@ -289,6 +295,8 @@ function renderShop() {
                 <span class="shop-category">${product.category}</span>
 
                 <h3>${product.name}</h3>
+
+                <p class="shop-desc">${product.description}</p>
 
                 <div class="shop-rating">${"★".repeat(product.rating)}</div>
 

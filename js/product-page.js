@@ -148,6 +148,8 @@ function renderRelated() {
 
                 <h3><a href="product.html?id=${product.id}">${product.name}</a></h3>
 
+                <p class="related-desc">${product.description}</p>
+
                 <div class="rating">${"★".repeat(product.rating)}</div>
 
                 <p class="related-price">$${product.price}</p>

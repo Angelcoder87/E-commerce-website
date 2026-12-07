@@ -31,6 +31,7 @@ function initializeApp() {
     setupBackToTop();
     setupTheme();
     setupDrawers();
+    setupNewsletter();
     setupSearch();
     setupKeyboard();
     setupProductCards();
@@ -526,6 +527,52 @@ function setupProductCards() {
             window.location.href = "product.html?id=" + card.dataset.id;
 
         }
+
+    });
+
+}
+
+/*=========================================================
+    NEWSLETTER
+=========================================================*/
+
+function setupNewsletter() {
+
+    const form = document.getElementById("newsletterForm");
+
+    if (!form) return;
+
+    form.addEventListener("submit", (e) => {
+
+        e.preventDefault();
+
+        const input = document.getElementById("newsletterEmail");
+
+        const email = (input?.value || "").trim();
+
+        const valid = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
+
+        if (!valid) {
+
+            if (typeof showToast === "function") {
+
+                showToast("Please enter a valid email address.", "error");
+
+            }
+
+            input?.focus();
+
+            return;
+
+        }
+
+        if (typeof showToast === "function") {
+
+            showToast("Subscribed — welcome to NovaShop!", "success");
+
+        }
+
+        form.reset();
 
     });
 

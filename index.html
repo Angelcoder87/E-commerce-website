@@ -41,6 +41,9 @@
     <link rel="stylesheet"
           href="css/style.css">
 
+    <link rel="stylesheet"
+          href="css/style-extension.css">
+
     <link rel="stylesheet" href="css/pages.css">
 
 </head>
@@ -367,6 +370,8 @@
 
                 <h3>Minimal Sneakers</h3>
 
+                <p class="product-desc">Premium lightweight sneakers designed for maximum comfort and modern style.</p>
+
                 <div class="rating">
 
                     ★★★★★
@@ -446,6 +451,8 @@
                 </span>
 
                 <h3>Wireless Headphones</h3>
+
+                <p class="product-desc">Noise-cancelling Bluetooth headphones with crystal-clear audio.</p>
 
                 <div class="rating">
 
@@ -529,6 +536,8 @@
 
                 <h3>Luxury Watch</h3>
 
+                <p class="product-desc">Elegant stainless steel watch crafted for every occasion.</p>
+
                 <div class="rating">
 
                     ★★★★★
@@ -610,6 +619,8 @@
                 </span>
 
                 <h3>Modern Backpack</h3>
+
+                <p class="product-desc">Stylish backpack with a padded laptop compartment.</p>
 
                 <div class="rating">
 
@@ -834,13 +845,16 @@
         new arrivals and members-only offers.
     </p>
 
-    <form>
+    <form id="newsletterForm">
 
         <input
             type="email"
-            placeholder="Enter your email">
+            id="newsletterEmail"
+            placeholder="Enter your email"
+            aria-label="Email address"
+            required>
 
-        <button>
+        <button type="submit">
             Subscribe
         </button>
 
@@ -907,20 +921,6 @@
             <p>+1 (555) 123-4567</p>
 
             <p>Open Daily</p>
-
-        </div>
-
-        <div>
-
-            <h3>Follow Us</h3>
-
-            <i class="ri-facebook-circle-fill"></i>
-
-            <i class="ri-instagram-line"></i>
-
-            <i class="ri-twitter-x-line"></i>
-
-            <i class="ri-youtube-fill"></i>
 
         </div>
 
