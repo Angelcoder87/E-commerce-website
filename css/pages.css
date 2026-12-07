@@ -1929,3 +1929,276 @@ body.dark .success-details{
     }
 
 }
+/*==========================================
+    NAV REFRESH — quieter, consistent, mobile-ready
+==========================================*/
+
+/* ---- Announcement bar (was unstyled) ---- */
+
+.announcement-bar{
+
+    background:#F1E7F5;
+
+    color:var(--primary-dark);
+
+    text-align:center;
+
+    font-size:.8rem;
+
+    letter-spacing:.2px;
+
+    padding:8px 14px;
+
+}
+
+body.dark .announcement-bar{
+
+    background:#1E293B;
+
+    color:#CBD5E1;
+
+}
+
+/* ---- Desktop nav ---- */
+
+.navbar{
+
+    gap:18px;
+
+    padding:14px 24px;
+
+}
+
+.logo{
+
+    font-size:1.45rem;
+
+    line-height:1;
+
+}
+
+.nav-links{
+
+    gap:28px;
+
+    align-items:center;
+
+}
+
+.nav-links a{
+
+    font-size:.95rem;
+
+}
+
+.nav-links a.active{
+
+    color:var(--primary);
+
+}
+
+.nav-links a.active::after{
+
+    width:100%;
+
+}
+
+.nav-icons{
+
+    gap:8px;
+
+    align-items:center;
+
+}
+
+.nav-icons button{
+
+    width:40px;
+
+    height:40px;
+
+    font-size:1.05rem;
+
+}
+
+.nav-icons .icon-badge span{
+
+    font-size:.6rem;
+
+    min-width:16px;
+
+    height:16px;
+
+    line-height:16px;
+
+}
+
+.menu-btn{
+
+    display:none;
+
+    align-items:center;
+
+    justify-content:center;
+
+    background:transparent;
+
+    border:none;
+
+}
+
+.nav-mobile-only{
+
+    display:none;
+
+}
+
+@media (max-width:900px){
+
+    .nav-links{
+
+        gap:18px;
+
+    }
+
+    .nav-links a{
+
+        font-size:.9rem;
+
+    }
+
+    .nav-icons button{
+
+        width:38px;
+
+        height:38px;
+
+        font-size:1rem;
+
+    }
+
+}
+
+/* ---- Mobile nav ---- */
+
+@media (max-width:768px){
+
+    header{
+
+        padding:12px 4%;
+
+    }
+
+    .navbar{
+
+        padding:12px 14px;
+
+        border-radius:18px;
+
+    }
+
+    .logo{
+
+        font-size:1.3rem;
+
+    }
+
+    /* keep actions reachable on phones */
+
+    .nav-icons{
+
+        display:flex;
+
+        gap:6px;
+
+    }
+
+    .nav-icons button{
+
+        width:36px;
+
+        height:36px;
+
+        font-size:1rem;
+
+    }
+
+    #wishlistBtn{
+
+        display:none;
+
+    }
+
+    .menu-btn{
+
+        display:flex;
+
+    }
+
+    /* slide-down panel */
+
+    .nav-links{
+
+        top:84px;
+
+        left:50%;
+
+        transform:translateX(-50%);
+
+        width:calc(100% - 32px);
+
+        flex-direction:column;
+
+        align-items:stretch;
+
+        gap:4px;
+
+        padding:12px;
+
+        border-radius:18px;
+
+    }
+
+    .nav-links li{
+
+        width:100%;
+
+    }
+
+    .nav-links a{
+
+        display:block;
+
+        padding:12px 16px;
+
+        border-radius:12px;
+
+        font-size:1rem;
+
+    }
+
+    .nav-links a::after{
+
+        display:none;
+
+    }
+
+    .nav-links a:hover{
+
+        background:rgba(123,51,126,.08);
+
+    }
+
+    body.dark .nav-links a:hover{
+
+        background:rgba(255,255,255,.06);
+
+    }
+
+    .nav-mobile-only{
+
+        display:block;
+
+    }
+
+}

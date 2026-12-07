@@ -54,44 +54,49 @@
 
     <header>
 
-        <nav class="navbar">
+    <nav class="navbar">
 
-            <a href="index.html" class="logo">NovaShop</a>
+        <a href="index.html" class="logo">NovaShop</a>
 
-            <ul class="nav-links">
+        <ul class="nav-links">
 
-                <li><a href="index.html">Home</a></li>
-                <li><a class="active" href="shop.html">Shop</a></li>
-                <li><a href="cart.html">Cart</a></li>
-                <li><a href="wishlist.html">Wishlist</a></li>
+            <li><a href="index.html" class="">Home</a></li>
 
-            </ul>
+            <li><a href="shop.html" class="active">Shop</a></li>
 
-            <div class="nav-icons">
+            <li><a href="index.html#categories">Categories</a></li>
 
-                <button id="searchBtn"><i class="ri-search-line"></i></button>
+            <li><a href="index.html#features">Why Us</a></li>
 
-                <button id="themeToggle"><i class="ri-moon-line"></i></button>
+            <li class="nav-mobile-only"><a href="wishlist.html">Wishlist</a></li>
 
-                <button id="wishlistBtn" class="icon-badge">
-                    <i class="ri-heart-3-line"></i>
-                    <span id="wishlistCount">0</span>
-                </button>
+            <li class="nav-mobile-only"><a href="cart.html">Cart</a></li>
 
-                <button id="cartBtn" class="icon-badge">
-                    <i class="ri-shopping-cart-2-line"></i>
-                    <span id="cartCount">0</span>
-                </button>
+        </ul>
 
-            </div>
+        <div class="nav-icons">
 
-            <div class="menu-btn">
-                <i class="ri-menu-line"></i>
-            </div>
+            <button id="searchBtn" aria-label="Search" title="Search"><i class="ri-search-line"></i></button>
 
-        </nav>
+            <button id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="ri-moon-line"></i></button>
 
-    </header>
+            <button id="wishlistBtn" class="icon-badge" aria-label="Wishlist" title="Wishlist">
+                <i class="ri-heart-3-line"></i>
+                <span id="wishlistCount">0</span>
+            </button>
+
+            <button id="cartBtn" class="icon-badge" aria-label="Cart" title="Cart">
+                <i class="ri-shopping-cart-2-line"></i>
+                <span id="cartCount">0</span>
+            </button>
+
+            <button class="menu-btn" id="menuBtn" aria-label="Menu" title="Menu"><i class="ri-menu-4-line"></i></button>
+
+        </div>
+
+    </nav>
+
+</header>
 
     <!--================ HERO =================-->
 
