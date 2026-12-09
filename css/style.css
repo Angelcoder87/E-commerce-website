@@ -7,30 +7,30 @@
 
 :root{
 
-    --primary:#7B337E;
-    --primary-dark:#420D4B;
-    --secondary:#6667AB;
-    --accent:#F5D5E0;
+    --primary:#14563C;
+    --primary-dark:#0B3526;
+    --secondary:#2E7D62;
+    --accent:#FBF0D4;
 
-    --background:#F8F6FB;
+    --background:#FAF7F1;
     --surface:#FFFFFF;
 
-    --dark:#210635;
+    --dark:#0a2419;
 
-    --text:#2C2035;
-    --text-light:#7C6D87;
+    --text:#1E2B24;
+    --text-light:#6B7A72;
 
     /* Compatibility variables */
 
-    --light:#F8F6FB;
+    --light:#FAF7F1;
     --white:#FFFFFF;
-    --gray:#7C6D87;
+    --gray:#6B7A72;
 
     --success:#4CAF50;
     --warning:#FFC107;
     --danger:#E53935;
 
-    --border:#E8DCEF;
+    --border:#E6E0D3;
 
     --shadow:0 20px 40px rgba(33,6,53,.12);
 
@@ -122,7 +122,7 @@ section{
 
 ::-webkit-scrollbar-track{
 
-    background:#EEEAF3;
+    background:#F2EDE3;
 
 }
 
@@ -1537,7 +1537,7 @@ footer{
 
 .footer-grid p{
 
-    color:#D6CCE0;
+    color:#DCD5C6;
 
     line-height:1.8;
 
@@ -1547,7 +1547,7 @@ footer{
 
     display:block;
 
-    color:#D6CCE0;
+    color:#DCD5C6;
 
     margin-bottom:12px;
 
@@ -1605,7 +1605,7 @@ footer{
 
     text-align:center;
 
-    color:#B6A8C5;
+    color:#B3BDAF;
 
 }
 

@@ -25,7 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     }
 
-    document.title = pageProduct.name + " | Books & Pens";
+    document.title = pageProduct.name + " | NovaShop";
 
     const breadcrumbName = document.getElementById("breadcrumbName");
     if (breadcrumbName) breadcrumbName.textContent = pageProduct.name;

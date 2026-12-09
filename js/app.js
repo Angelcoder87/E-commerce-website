@@ -568,7 +568,7 @@ function setupNewsletter() {
 
         if (typeof showToast === "function") {
 
-            showToast("Subscribed — welcome to Books & Pens!", "success");
+            showToast("Subscribed — welcome to NovaShop!", "success");
 
         }
 

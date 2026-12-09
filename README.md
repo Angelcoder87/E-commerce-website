@@ -73,7 +73,7 @@ To add a product, copy an entry, give it a new `id`, and drop its photo in
 
 ## Before going live with real customers
 
-- [ ] Replace the placeholder wordmark "Books & Pens" with the shop's real name (every page)
+- [x] NovaShop brand, logo and palette applied across all pages
 - [ ] Add the shop's phone number, WhatsApp and M-Pesa Till/Paybill number
 - [ ] Replace the AI-generated product photos in `images/products/` with real photos of the stock
 - [ ] Confirm prices, page counts and stock levels

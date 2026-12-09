@@ -7,7 +7,7 @@
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Shop | Books &amp; Pens</title>
+    <title>Shop | NovaShop</title>
 
     <!-- Google Fonts -->
 
@@ -35,13 +35,17 @@
 
     <link rel="stylesheet" href="css/pages.css">
 
+    <link rel="stylesheet" href="css/theme.css">
+
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+
 </head>
 
 <body>
 
     <div class="announcement-bar">
 
-        📚 A4 &amp; A5 exercise books, brown-paper covered • Free delivery over KSh 1,000 • Pay with M-Pesa
+        Brown-paper covered exercise books • Free delivery over KSh 1,000 • Pay with M-Pesa • Countrywide delivery
 
     </div>
 
@@ -56,7 +60,10 @@
 
     <nav class="navbar">
 
-        <a href="index.html" class="logo">Books &amp; Pens</a>
+        <a href="index.html" class="logo">
+            <img src="images/logo-mark.svg" alt="NovaShop logo" width="34" height="34">
+            <span>Nova<span class="logo-shop">Shop</span></span>
+        </a>
 
         <ul class="nav-links">
 
@@ -66,7 +73,8 @@
 
             <li><a href="index.html#categories">Categories</a></li>
 
-            <li><a href="index.html#features">Why Us</a></li>
+            <li><a href="index.html#bulk">Bulk Orders</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
 
             <li class="nav-mobile-only"><a href="wishlist.html">Wishlist</a></li>
 
@@ -95,6 +103,21 @@
         </div>
 
     </nav>
+
+
+    <!--================ CATEGORY STRIP =================-->
+
+    <div class="category-strip" aria-label="Shop categories">
+
+        <a href="shop.html">All Products</a>
+        <a href="shop.html?category=Exercise%20Books">Exercise Books</a>
+        <a href="shop.html?category=Writing%20Materials">Writing Materials</a>
+        <a href="shop.html?category=Maths%20Sets%20%26%20Instruments">Maths Sets</a>
+        <a href="shop.html?category=Files%20%26%20Filing">Files &amp; Filing</a>
+        <a href="shop.html?category=Paper%20Products">Paper Products</a>
+        <a href="shop.html?category=School%20%26%20Office%20Supplies">School &amp; Office</a>
+
+    </div>
 
 </header>
 
@@ -322,11 +345,22 @@
 
         <div class="copyright">
 
-            © 2026 Books &amp; Pens. All Rights Reserved.
+            © 2026 NovaShop. All Rights Reserved.
 
         </div>
 
     </footer>
+
+    <!--================ FLOATING WHATSAPP =================-->
+
+    <button class="wa-float"
+            data-wa="Hello NovaShop, I have a question about your products."
+            aria-label="Chat with NovaShop on WhatsApp">
+
+        <i class="ri-whatsapp-line"></i>
+        <span>WhatsApp us</span>
+
+    </button>
 
     <div id="overlay" class="overlay"></div>
 
@@ -408,6 +442,8 @@
     <script src="js/modal.js"></script>
     <script src="js/cart.js"></script>
     <script src="js/wishlist.js"></script>
+    <script src="js/config.js"></script>
+
     <script src="js/app.js"></script>
     <script src="js/shop.js"></script>
 

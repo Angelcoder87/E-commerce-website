@@ -9,15 +9,28 @@
           content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
-          content="Books &amp; Pens - Premium Modern E-commerce Website">
+          content="NovaShop is a Kenyan online stationery store: brown-paper covered exercise books, pens, pencils, maths sets, files and paper. Order online, pay with M-Pesa, delivered countrywide.">
 
     <meta name="keywords"
-          content="ecommerce, shopping, fashion, electronics, Books &amp; Pens">
+          content="exercise books Kenya, stationery shop Nairobi, school supplies, M-Pesa stationery, A4 exercise books, maths set, manila folders">
 
     <meta name="author"
-          content="Books &amp; Pens">
+          content="NovaShop">
 
-    <title>Books &amp; Pens | Premium Shopping Experience</title>
+    <meta property="og:title"
+          content="NovaShop | School &amp; Office Stationery in Kenya">
+
+    <meta property="og:description"
+          content="Exercise books, pens, pencils, maths sets, files and paper. Order online, pay with M-Pesa, delivered across Kenya.">
+
+    <meta property="og:type"
+          content="website">
+
+    <link rel="icon"
+          type="image/svg+xml"
+          href="images/favicon.svg">
+
+    <title>NovaShop | School &amp; Office Stationery in Kenya</title>
 
     <!-- Google Fonts -->
 
@@ -36,15 +49,15 @@
     <link href="https://cdn.jsdelivr.net/npm/remixicon/fonts/remixicon.css"
           rel="stylesheet">
 
-    <!-- Main CSS -->
+    <!-- Stylesheets -->
 
-    <link rel="stylesheet"
-          href="css/style.css">
+    <link rel="stylesheet" href="css/style.css">
 
-    <link rel="stylesheet"
-          href="css/style-extension.css">
+    <link rel="stylesheet" href="css/style-extension.css">
 
     <link rel="stylesheet" href="css/pages.css">
+
+    <link rel="stylesheet" href="css/theme.css">
 
 </head>
 
@@ -60,9 +73,9 @@
 
         <div class="loader-circle"></div>
 
-        <h1>Books &amp; Pens</h1>
+        <h1>NovaShop</h1>
 
-        <p>Loading Amazing Products...</p>
+        <p>Getting the shelves ready…</p>
 
     </div>
 
@@ -72,7 +85,7 @@
     BACK TO TOP
 ======================================-->
 
-<button id="backToTop">
+<button id="backToTop" aria-label="Back to top">
 
     <i class="ri-arrow-up-line"></i>
 
@@ -90,9 +103,9 @@
 
 <div class="announcement-bar">
 
-        📚 A4 &amp; A5 exercise books, brown-paper covered • Free delivery over KSh 1,000 • Pay with M-Pesa
+    Brown-paper covered exercise books • Free delivery over KSh 1,000 • Pay with M-Pesa • Countrywide delivery
 
-    </div>
+</div>
 
 <!--=====================================
     HEADER
@@ -102,17 +115,34 @@
 
     <nav class="navbar">
 
-        <a href="index.html" class="logo">Books &amp; Pens</a>
+        <a href="index.html" class="logo">
+
+            <img src="images/logo-mark.svg"
+                 alt="NovaShop logo"
+                 width="38"
+                 height="38">
+
+            <span>
+
+                Nova<span class="logo-shop">Shop</span>
+
+                <span class="logo-tag">Stationery &amp; School Supplies</span>
+
+            </span>
+
+        </a>
 
         <ul class="nav-links">
 
-            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="index.html" class="active">Home</a></li>
 
-            <li><a href="shop.html" class="">Shop</a></li>
+            <li><a href="shop.html">Shop</a></li>
 
             <li><a href="#categories">Categories</a></li>
 
-            <li><a href="#features">Why Us</a></li>
+            <li><a href="#bulk">Bulk Orders</a></li>
+
+            <li><a href="#contact">Contact</a></li>
 
             <li class="nav-mobile-only"><a href="wishlist.html">Wishlist</a></li>
 
@@ -122,18 +152,22 @@
 
         <div class="nav-icons">
 
-            <button id="searchBtn" aria-label="Search" title="Search"><i class="ri-search-line"></i></button>
+            <button id="searchBtn" aria-label="Search products" title="Search"><i class="ri-search-line"></i></button>
 
-            <button id="themeToggle" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="ri-moon-line"></i></button>
+            <button id="themeToggle" aria-label="Toggle dark mode" title="Dark mode"><i class="ri-moon-line"></i></button>
 
             <button id="wishlistBtn" class="icon-badge" aria-label="Wishlist" title="Wishlist">
                 <i class="ri-heart-3-line"></i>
                 <span id="wishlistCount">0</span>
             </button>
 
-            <button id="cartBtn" class="icon-badge" aria-label="Cart" title="Cart">
+            <button id="cartBtn" class="icon-badge" aria-label="Shopping cart" title="Cart">
                 <i class="ri-shopping-cart-2-line"></i>
                 <span id="cartCount">0</span>
+            </button>
+
+            <button class="account-btn" data-toast="Accounts arrive with online checkout. You can order as a guest today." aria-label="Account" title="Account">
+                <i class="ri-user-3-line"></i>
             </button>
 
             <button class="menu-btn" id="menuBtn" aria-label="Menu" title="Menu"><i class="ri-menu-4-line"></i></button>
@@ -141,6 +175,26 @@
         </div>
 
     </nav>
+
+    <!-- Category strip -->
+
+    <div class="category-strip" aria-label="Shop categories">
+
+        <a href="shop.html">All Products</a>
+
+        <a href="shop.html?category=Exercise%20Books">Exercise Books</a>
+
+        <a href="shop.html?category=Writing%20Materials">Writing Materials</a>
+
+        <a href="shop.html?category=Maths%20Sets%20%26%20Instruments">Maths Sets</a>
+
+        <a href="shop.html?category=Files%20%26%20Filing">Files &amp; Filing</a>
+
+        <a href="shop.html?category=Paper%20Products">Paper Products</a>
+
+        <a href="shop.html?category=School%20%26%20Office%20Supplies">School &amp; Office</a>
+
+    </div>
 
 </header>
 
@@ -150,42 +204,35 @@
     HERO
 ======================================-->
 
-<section class="hero"
-         id="home">
+<section class="hero" id="home">
 
     <div class="hero-left fade-up">
 
-        <span>
+        <span>Kenyan school &amp; office stationery</span>
 
-            📚 School-ready exercise books
-
-        </span>
-
-        <h1>
-
-            Exercise books &amp; stationery, delivered.
-
-        </h1>
+        <h1>Everything on the school list, delivered to your door.</h1>
 
         <p>
-            A4 and A5 exercise books already covered in brown paper,
-            plus pens, pencils, erasers, rulers and geometry sets.
-            Order online, pay with M-Pesa, and we deliver.
+            Exercise books already covered in brown paper, ballpoint pens,
+            pencils, maths sets, files and paper. Order online, pay with
+            M-Pesa, and we deliver to your home, school or office.
         </p>
 
         <div class="hero-buttons">
 
-            <a href="shop.html"
-               class="btn primary">
+            <a href="shop.html" class="btn primary">
 
-                Shop Books
+                <i class="ri-shopping-bag-3-line"></i>
+
+                Shop Now
 
             </a>
 
-            <a href="shop.html?category=Stationery"
-               class="btn secondary">
+            <a href="#bulk" class="btn secondary">
 
-                Shop Stationery
+                <i class="ri-community-line"></i>
+
+                Bulk Orders
 
             </a>
 
@@ -195,15 +242,15 @@
 
             <div>
 
-                <h2>A4 &amp; A5</h2>
+                <h2>6</h2>
 
-                <span>Exercise book sizes</span>
+                <span>Product categories</span>
 
             </div>
 
             <div>
 
-                <h2>90–200</h2>
+                <h2>48–200</h2>
 
                 <span>Pages per book</span>
 
@@ -217,103 +264,174 @@
 
             </div>
 
+            <div>
+
+                <h2>47</h2>
+
+                <span>Counties delivered</span>
+
+            </div>
+
         </div>
 
     </div>
 
     <div class="hero-right fade-up">
 
-        <img src="images/products/book-a4-120.jpg"
-             alt="A4 exercise books covered in brown paper">
+        <img src="images/hero-novashop.jpg"
+             alt="Brown-paper covered exercise books, pens, pencils and a ruler laid out on a desk"
+             width="1024"
+             height="1024">
 
     </div>
 
 </section>
+
+<!--=====================================
+    TRUST BAR
+======================================-->
+
+<div class="trust-bar">
+
+    <div class="trust-item">
+
+        <i class="ri-truck-line"></i>
+
+        <div>
+
+            <strong>Free delivery over KSh 1,000</strong>
+
+            Flat KSh 100 below that
+
+        </div>
+
+    </div>
+
+    <div class="trust-item">
+
+        <i class="ri-smartphone-line"></i>
+
+        <div>
+
+            <strong>Pay with M-Pesa</strong>
+
+            Confirmed before dispatch
+
+        </div>
+
+    </div>
+
+    <div class="trust-item">
+
+        <i class="ri-book-2-line"></i>
+
+        <div>
+
+            <strong>Brown-paper covered books</strong>
+
+            Ready for the first day
+
+        </div>
+
+    </div>
+
+    <div class="trust-item">
+
+        <i class="ri-shield-check-line"></i>
+
+        <div>
+
+            <strong>Stock you can trust</strong>
+
+            We only sell what we have
+
+        </div>
+
+    </div>
+
+</div>
 
 <!--=====================================
     CATEGORIES
 ======================================-->
 
-<section class="categories"
-         id="categories">
+<section class="categories" id="categories">
 
     <div class="section-title">
 
-        <h2>Shop By Category</h2>
+        <div>
 
-        <a href="shop.html">
+            <span class="eyebrow">Shop by category</span>
 
-            Browse All
+            <h2>Find what's on the list</h2>
 
-        </a>
+            <p>From the first exercise book to the last paper clip, organised the way a Kenyan school list is.</p>
+
+        </div>
+
+        <a href="shop.html">Browse all products →</a>
 
     </div>
 
     <div class="category-grid">
 
-        <a class="category-card fade-up"
-           href="shop.html?category=Exercise%20Books">
+        <a class="category-card fade-up" href="shop.html?category=Exercise%20Books">
 
             <i class="ri-book-2-line"></i>
 
             <h3>Exercise Books</h3>
 
-            <p>A4 &amp; A5, brown-paper covered</p>
+            <p>A4 &amp; A5, single-ruled, square-ruled, plain, graph and music books. 48 to 200 pages.</p>
 
         </a>
 
-        <a class="category-card fade-up"
-           href="shop.html?category=Pens%20%26%20Pencils">
+        <a class="category-card fade-up" href="shop.html?category=Writing%20Materials">
 
-            <i class="ri-pencil-line"></i>
+            <i class="ri-pen-nib-line"></i>
 
-            <h3>Pens &amp; Pencils</h3>
+            <h3>Writing Materials</h3>
 
-            <p>Ballpoint pens, HB pencils</p>
-
-        </a>
-
-        <a class="category-card fade-up"
-           href="shop.html?category=Erasers%20%26%20Rulers">
-
-            <i class="ri-ruler-2-line"></i>
-
-            <h3>Erasers &amp; Rulers</h3>
-
-            <p>Everyday classroom basics</p>
+            <p>Blue-capped ballpoint pens, pencils, erasers, sharpeners, rulers, markers and crayons.</p>
 
         </a>
 
-        <a class="category-card fade-up"
-           href="shop.html?category=Geometry%20Sets">
+        <a class="category-card fade-up" href="shop.html?category=Maths%20Sets%20%26%20Instruments">
 
             <i class="ri-compasses-2-line"></i>
 
-            <h3>Geometry Sets</h3>
+            <h3>Maths Sets &amp; Instruments</h3>
 
-            <p>Complete kits in a tin</p>
-
-        </a>
-
-        <a class="category-card fade-up"
-           href="shop.html?category=Bundles">
-
-            <i class="ri-stack-line"></i>
-
-            <h3>Bundles</h3>
-
-            <p>Save on full subject sets</p>
+            <p>Geometry sets, compasses, protractors, set squares and scientific calculators.</p>
 
         </a>
 
-        <a class="category-card fade-up"
-           href="shop.html">
+        <a class="category-card fade-up" href="shop.html?category=Files%20%26%20Filing">
 
-            <i class="ri-store-3-line"></i>
+            <i class="ri-folder-3-line"></i>
 
-            <h3>All Products</h3>
+            <h3>Files &amp; Filing</h3>
 
-            <p>Browse everything in stock</p>
+            <p>Manila folders, spring files, box files, display books, document wallets and dividers.</p>
+
+        </a>
+
+        <a class="category-card fade-up" href="shop.html?category=Paper%20Products">
+
+            <i class="ri-file-paper-2-line"></i>
+
+            <h3>Paper Products</h3>
+
+            <p>Foolscap, A4 and A3 paper, graph and ruled paper, manila, envelopes and writing pads.</p>
+
+        </a>
+
+        <a class="category-card fade-up" href="shop.html?category=School%20%26%20Office%20Supplies">
+
+            <i class="ri-briefcase-4-line"></i>
+
+            <h3>School &amp; Office Supplies</h3>
+
+            <p>Staplers, staples, paper clips, glue, tape, scissors, sticky notes and correction fluid.</p>
 
         </a>
 
@@ -321,38 +439,35 @@
 
 </section>
 
-<!--==========================
-    PRODUCTS
-===========================-->
-
 <!--=====================================
-    TRENDING PRODUCTS
+    FEATURED PRODUCTS
 ======================================-->
 
-<section class="products" id="products">
+<section class="products" id="featured">
 
     <div class="section-title">
 
-        <h2>Popular Right Now</h2>
+        <div>
 
-        <a href="shop.html">
+            <span class="eyebrow">Featured</span>
 
-            View All Products
+            <h2>Popular this week</h2>
 
-        </a>
+            <p>The books and basics parents and teachers order most.</p>
+
+        </div>
+
+        <a href="shop.html">View all products →</a>
 
     </div>
 
-    <div class="product-grid" data-limit="6"></div>
+    <div class="product-grid" data-limit="8"></div>
 
 </section>
-<!--==========================
-    PROMOTION
-===========================-->
 
-<!--==========================================
+<!--=====================================
     PROMOTION
-===========================================-->
+======================================-->
 
 <section class="promo">
 
@@ -362,23 +477,18 @@
 
         <h2>Buy the full set, pay less</h2>
 
-        <h1>Save on Bundles</h1>
+        <h1>Save on bundles</h1>
 
         <p>
-            Five A5 exercise books with 120 pages each,
-            brown-paper covered and tied together — everything
-            one learner needs for the term.
+            Five A5 exercise books with 120 pages each, brown-paper covered
+            and tied together — everything one learner needs for the term.
         </p>
 
         <div class="hero-buttons">
 
-            <a href="product.html?id=6" class="btn primary">
-                View Bundle
-            </a>
+            <a href="shop.html?category=Exercise%20Books" class="btn primary">View bundles</a>
 
-            <a href="shop.html?category=Bundles" class="btn secondary">
-                All Bundles
-            </a>
+            <a href="shop.html" class="btn secondary">Shop all books</a>
 
         </div>
 
@@ -386,22 +496,138 @@
 
 </section>
 
+<!--=====================================
+    SCHOOL ESSENTIALS
+======================================-->
 
-<!--==========================================
-    FEATURES
-===========================================-->
+<section class="products" id="essentials">
+
+    <div class="section-title">
+
+        <div>
+
+            <span class="eyebrow">School essentials</span>
+
+            <h2>The starter list</h2>
+
+            <p>What most learners need on day one, in the sizes and page counts teachers ask for.</p>
+
+        </div>
+
+        <a href="shop.html?category=Exercise%20Books">All exercise books →</a>
+
+    </div>
+
+    <div class="product-grid" data-category="Exercise Books" data-limit="4"></div>
+
+</section>
+
+<!--=====================================
+    BEST SELLERS
+======================================-->
+
+<section class="products" id="best-sellers">
+
+    <div class="section-title">
+
+        <div>
+
+            <span class="eyebrow">Best sellers</span>
+
+            <h2>What Kenya is buying</h2>
+
+            <p>Fast-moving stock, restocked weekly.</p>
+
+        </div>
+
+        <a href="shop.html?sort=popular">See the full list →</a>
+
+    </div>
+
+    <div class="product-grid" data-sort="popular" data-limit="4"></div>
+
+</section>
+
+<!--=====================================
+    BULK ORDERS
+======================================-->
+
+<section class="bulk-band" id="bulk">
+
+    <div>
+
+        <span class="eyebrow">Schools, offices &amp; institutions</span>
+
+        <h2>Buying for a whole class or office?</h2>
+
+        <p>
+            Send us your list and we'll quote it, pack it by class or department
+            and deliver on an agreed day. Bulk pricing applies from 50 units.
+        </p>
+
+        <ul>
+
+            <li><i class="ri-checkbox-circle-line"></i> One quote for the whole list, in KSh</li>
+
+            <li><i class="ri-checkbox-circle-line"></i> Packed and labelled per class or department</li>
+
+            <li><i class="ri-checkbox-circle-line"></i> Invoice or LPO accepted for institutions</li>
+
+        </ul>
+
+        <div class="hero-buttons">
+
+            <button class="btn primary" data-wa="Hello NovaShop, I would like a quote for a bulk stationery order. Here is our list:">
+
+                <i class="ri-whatsapp-line"></i>
+
+                Request a quote
+
+            </button>
+
+            <a class="btn secondary" href="mailto:orders@novashop.co.ke?subject=Bulk%20stationery%20quote">
+
+                <i class="ri-mail-line"></i>
+
+                Email the list
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <img src="images/bulk-orders.jpg"
+         alt="Cartons of brown-paper covered exercise books and stationery packed for a school order"
+         width="1024"
+         height="1024"
+         loading="lazy">
+
+</section>
+
+<!--=====================================
+    WHY NOVASHOP
+======================================-->
 
 <section class="features" id="features">
 
     <div class="feature fade-up">
 
+        <i class="ri-book-2-line"></i>
+
+        <h3>Covered and ready</h3>
+
+        <p>Every exercise book arrives wrapped in brown paper, labelled and ready for class.</p>
+
+    </div>
+
+    <div class="feature fade-up">
+
         <i class="ri-truck-line"></i>
 
-        <h3>Free Delivery</h3>
+        <h3>Countrywide delivery</h3>
 
-        <p>
-            Free delivery on orders over KSh 1,000.
-        </p>
+        <p>Nairobi same-day and 2–4 days to the rest of Kenya, with clear delivery fees.</p>
 
     </div>
 
@@ -409,23 +635,9 @@
 
         <i class="ri-smartphone-line"></i>
 
-        <h3>Pay With M-Pesa</h3>
+        <h3>M-Pesa checkout</h3>
 
-        <p>
-            Order online and pay by M-Pesa when we confirm.
-        </p>
-
-    </div>
-
-    <div class="feature fade-up">
-
-        <i class="ri-book-2-line"></i>
-
-        <h3>Brown-Paper Covered</h3>
-
-        <p>
-            Every exercise book arrives covered and ready for school.
-        </p>
+        <p>Pay from your phone. We confirm the payment before anything leaves the shop.</p>
 
     </div>
 
@@ -433,24 +645,31 @@
 
         <i class="ri-shield-check-line"></i>
 
-        <h3>Checked Stock</h3>
+        <h3>Honest stock</h3>
 
-        <p>
-            Stock levels are updated so you only order what is available.
-        </p>
+        <p>Stock levels are updated, so you only order what we can actually deliver.</p>
 
     </div>
 
 </section>
 
-
-<!--==========================================
-    TESTIMONIALS
-===========================================-->
+<!--=====================================
+    HOW ORDERING WORKS
+======================================-->
 
 <section class="testimonial" id="how-it-works">
 
-    <h2>How Ordering Works</h2>
+    <div class="section-title">
+
+        <div>
+
+            <span class="eyebrow">How it works</span>
+
+            <h2>Three steps to a full school bag</h2>
+
+        </div>
+
+    </div>
 
     <div class="testimonial-grid">
 
@@ -458,14 +677,11 @@
 
             <i class="ri-shopping-bag-3-line step-icon"></i>
 
-            <p>
-                Browse the shop and add the exercise books and
-                stationery you need to your cart.
-            </p>
+            <p>Browse the shop and add the books and stationery you need, choosing size, pages and ruling.</p>
 
-            <h4>1. Pick your books</h4>
+            <h4>1. Pick your items</h4>
 
-            <span>Choose the size and page count</span>
+            <span>Search, filter and compare</span>
 
         </article>
 
@@ -473,10 +689,7 @@
 
             <i class="ri-file-list-3-line step-icon"></i>
 
-            <p>
-                Check out with your name, phone number and
-                delivery area. You get an order number.
-            </p>
+            <p>Check out with your name, phone number and delivery area. You get an order number.</p>
 
             <h4>2. Place your order</h4>
 
@@ -488,10 +701,7 @@
 
             <i class="ri-smartphone-line step-icon"></i>
 
-            <p>
-                We confirm your order, then you pay by M-Pesa
-                and we deliver or prepare pickup.
-            </p>
+            <p>Pay by M-Pesa and we pack your order for delivery or pickup.</p>
 
             <h4>3. Pay &amp; receive</h4>
 
@@ -503,32 +713,76 @@
 
 </section>
 
+<!--=====================================
+    CONTACT
+======================================-->
 
-<!--==========================================
+<section class="contact-band" id="contact">
+
+    <div>
+
+        <h2>Need help with a list or an order?</h2>
+
+        <p>
+            Send us a message with your school list, a question about sizes,
+            or an order you already placed. We reply during shop hours.
+        </p>
+
+        <div class="contact-actions">
+
+            <button class="btn primary" data-wa="Hello NovaShop, I need help with an order.">
+
+                <i class="ri-whatsapp-line"></i>
+
+                Chat on WhatsApp
+
+            </button>
+
+            <a class="btn secondary" href="mailto:orders@novashop.co.ke">
+
+                <i class="ri-mail-line"></i>
+
+                orders@novashop.co.ke
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <ul class="contact-list">
+
+        <li><i class="ri-time-line"></i> Mon – Sat, 8:00am – 6:00pm</li>
+
+        <li><i class="ri-map-pin-line"></i> Nairobi same-day, countrywide in 2–4 days</li>
+
+        <li><i class="ri-whatsapp-line"></i> WhatsApp orders and enquiries welcome</li>
+
+        <li><i class="ri-community-line"></i> Schools, offices and institutions: ask for a quote</li>
+
+    </ul>
+
+</section>
+
+<!--=====================================
     NEWSLETTER
-===========================================-->
+======================================-->
 
 <section class="newsletter" id="newsletter">
 
-    <h2>Join Our Community</h2>
+    <h2>Back-to-school offers, first</h2>
 
-    <p>
-        Subscribe to receive exclusive discounts,
-        new arrivals and members-only offers.
-    </p>
+    <p>Join the list for restock alerts and term-time discounts. No spam.</p>
 
     <form id="newsletterForm">
 
-        <input
-            type="email"
-            id="newsletterEmail"
-            placeholder="Enter your email"
-            aria-label="Email address"
-            required>
+        <input type="email"
+               id="newsletterEmail"
+               placeholder="Your email address"
+               aria-label="Email address"
+               required>
 
-        <button type="submit">
-            Subscribe
-        </button>
+        <button type="submit">Subscribe</button>
 
     </form>
 
@@ -536,10 +790,9 @@
 
 </main>
 
-
-<!--==========================================
+<!--=====================================
     FOOTER
-===========================================-->
+======================================-->
 
 <footer>
 
@@ -547,77 +800,107 @@
 
         <div>
 
-            <h2>Exercise Books &amp; Stationery</h2>
+            <div class="footer-brand">
+
+                <img src="images/logo-mark.svg" alt="" width="34" height="34">
+
+                <span>NovaShop</span>
+
+            </div>
 
             <p>
-                A4 and A5 exercise books covered in brown paper,
-                plus the pens, pencils and sets learners need.
-                Order online, pay with M-Pesa.
+                A Kenyan stationery shop for parents, students, teachers and offices.
+                Exercise books covered in brown paper, plus every pen, set and file
+                that goes with them.
             </p>
 
         </div>
 
         <div>
 
-            <h3>Quick Links</h3>
+            <h3>Shop</h3>
 
-            <a href="index.html">Home</a>
+            <a href="shop.html">All products</a>
 
-            <a href="shop.html">Shop</a>
+            <a href="shop.html?category=Exercise%20Books">Exercise books</a>
 
-            <a href="shop.html?category=Exercise%20Books">Exercise Books</a>
+            <a href="shop.html?category=Writing%20Materials">Writing materials</a>
 
-            <a href="shop.html?category=Stationery">Stationery</a>
+            <a href="shop.html?category=Files%20%26%20Filing">Files &amp; filing</a>
+
+            <a href="shop.html?category=Paper%20Products">Paper products</a>
 
         </div>
 
         <div>
 
-            <h3>Your Order</h3>
+            <h3>Your order</h3>
 
-            <a href="cart.html">Your Cart</a>
+            <a href="cart.html">Your cart</a>
 
             <a href="checkout.html">Checkout</a>
 
             <a href="wishlist.html">Wishlist</a>
 
-            <a href="index.html#how-it-works">How Ordering Works</a>
+            <a href="index.html#how-it-works">How ordering works</a>
 
         </div>
 
         <div>
 
-            <h3>Ordering</h3>
+            <h3>Contact</h3>
 
-            <p>Pay with M-Pesa on confirmation</p>
+            <ul class="footer-contact">
 
-            <p>Free delivery over KSh 1,000</p>
+                <li><i class="ri-mail-line"></i> orders@novashop.co.ke</li>
 
-            <p>Delivered countrywide</p>
+                <li><i class="ri-whatsapp-line"></i> WhatsApp orders welcome</li>
+
+                <li><i class="ri-time-line"></i> Mon – Sat, 8:00am – 6:00pm</li>
+
+                <li><i class="ri-truck-line"></i> Free delivery over KSh 1,000</li>
+
+            </ul>
 
         </div>
 
     </div>
 
-    <div class="copyright">
+    <div class="footer-bottom">
 
-        © 2026. All Rights Reserved.
+        <span class="copyright">© 2026 NovaShop. All rights reserved.</span>
+
+        <div class="pay-badges">
+
+            <span>M-PESA</span>
+
+            <span>PAY ON DELIVERY</span>
+
+        </div>
 
     </div>
 
 </footer>
 
+<!--=====================================
+    FLOATING WHATSAPP
+======================================-->
 
-<!--==========================================
-    OVERLAY
-===========================================-->
+<button class="wa-float"
+        data-wa="Hello NovaShop, I have a question about your products."
+        aria-label="Chat with NovaShop on WhatsApp">
+
+    <i class="ri-whatsapp-line"></i>
+
+    <span>WhatsApp us</span>
+
+</button>
+
+<!--=====================================
+    OVERLAY / SEARCH / DRAWERS
+======================================-->
 
 <div id="overlay" class="overlay"></div>
-
-
-<!--==========================================
-    SEARCH MODAL
-===========================================-->
 
 <div id="searchModal" class="search-modal">
 
@@ -627,14 +910,12 @@
 
             <i class="ri-search-line"></i>
 
-            <input
-                id="searchInput"
-                type="text"
-                placeholder="Search products...">
+            <input id="searchInput"
+                   type="text"
+                   placeholder="Search exercise books, pens, files…"
+                   aria-label="Search products">
 
-            <button
-                class="search-close"
-                id="closeSearch">
+            <button class="search-close" id="closeSearch" aria-label="Close search">
 
                 <i class="ri-close-line"></i>
 
@@ -642,32 +923,19 @@
 
         </div>
 
-        <div
-            class="search-results"
-            id="searchResults">
-
-        </div>
+        <div class="search-results" id="searchResults"></div>
 
     </div>
 
 </div>
 
-
-<!--==========================================
-    CART DRAWER
-===========================================-->
-
-<aside
-    id="cartDrawer"
-    class="cart-drawer">
+<aside id="cartDrawer" class="cart-drawer">
 
     <div class="cart-header">
 
-        <h2>Shopping Cart</h2>
+        <h2>Your cart</h2>
 
-        <button
-            class="close-cart"
-            id="closeCart">
+        <button class="close-cart" id="closeCart" aria-label="Close cart">
 
             <i class="ri-close-line"></i>
 
@@ -675,9 +943,7 @@
 
     </div>
 
-    <div
-        class="cart-items"
-        id="cartItems">
+    <div class="cart-items" id="cartItems">
 
         <p>Your cart is empty.</p>
 
@@ -689,38 +955,17 @@
 
             <span>Total</span>
 
-            <span
-                class="cart-total"
-                id="cartTotal">
-
-                $0.00
-
-            </span>
+            <span class="cart-total" id="cartTotal">KSh 0</span>
 
         </div>
 
-        <button class="checkout-btn">
+        <button class="checkout-btn">Checkout</button>
 
-            Checkout
-
-        </button>
-
-        <button class="continue-shopping">
-
-            Continue Shopping
-
-        </button>
+        <button class="continue-shopping">Continue shopping</button>
 
     </div>
 
 </aside>
-
-
-
-
-<!--==========================================
-    WISHLIST DRAWER
-===========================================-->
 
 <aside id="wishlistDrawer" class="cart-drawer">
 
@@ -728,8 +973,10 @@
 
         <h2>Wishlist</h2>
 
-        <button id="closeWishlist" class="close-cart">
+        <button id="closeWishlist" class="close-cart" aria-label="Close wishlist">
+
             <i class="ri-close-line"></i>
+
         </button>
 
     </div>
@@ -742,19 +989,26 @@
 
 </aside>
 
-<!--==========================================
+<!--=====================================
     JAVASCRIPT
-===========================================-->
+======================================-->
+
+<script src="js/config.js"></script>
+
 <script src="js/products.js"></script>
+
 <script src="js/renderProducts.js"></script>
 
 <script src="js/toast.js"></script>
+
 <script src="js/modal.js"></script>
 
 <script src="js/cart.js"></script>
+
 <script src="js/wishlist.js"></script>
 
 <script src="js/app.js"></script>
 
 </body>
+
 </html>
